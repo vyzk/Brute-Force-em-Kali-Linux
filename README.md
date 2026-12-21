@@ -1,12 +1,3 @@
-# 🔐 Laboratório de Ataques de Força Bruta com Kali Linux e Medusa
-
-Projeto prático desenvolvido para o desafio de código da **DIO (Digital Innovation One)**, com o objetivo de simular e documentar ataques de força bruta em um ambiente **100% controlado e isolado**, utilizando **Kali Linux**, **Medusa**, **Metasploitable2** e **DVWA**.
-
-> ⚠️ **Aviso legal e ético**
-> Todos os testes descritos neste repositório foram realizados **exclusivamente em máquinas virtuais próprias**, isoladas em rede *host-only*, sem acesso à internet ou a qualquer rede de terceiros. As técnicas aqui documentadas têm finalidade **educacional** e **não devem ser aplicadas contra sistemas sem autorização explícita e por escrito**. Realizar ataques de força bruta contra sistemas de terceiros é crime previsto na Lei nº 12.737/2012 (Lei Carolina Dieckmann) e no Computer Fraud and Abuse Act (EUA), entre outras legislações.
-
----
-
 ## 📑 Sumário
 
 1. [Objetivo](#-objetivo)
@@ -180,7 +171,7 @@ medusa -h 192.168.56.20 \
        -t 1
 ```
 
-> 💡 No *password spraying*, geralmente se usa **1 ou 2 senhas fixas** (`-p`) contra **muitos usuários** (`-U`), de forma espaçada no tempo, simulando o comportamento usado por atacantes reais para evitar políticas de bloqueio de conta (*account lockout*).
+
 
 ---
 
@@ -191,52 +182,3 @@ Disponíveis na pasta [`/wordlists`](./wordlists):
 - `usuarios.txt` — usuários comuns/padrão testados
 - `senhas.txt` — senhas fracas e padrões comuns
 
-> As wordlists aqui são propositalmente pequenas e didáticas. Em pentests reais, listas como `rockyou.txt` (nativa do Kali, em `/usr/share/wordlists/`) são utilizadas, sempre dentro do escopo autorizado.
-
----
-
-## ✅ Resultados e validação de acesso
-
-- **FTP:** acesso validado com sucesso usando credencial padrão não alterada.
-- **DVWA (nível Low):** automação do formulário web obteve sucesso em todas as tentativas, sem qualquer bloqueio.
-- **DVWA (nível High):** a exigência de token CSRF e atraso de resposta tornou o ataque significativamente mais lento e detectável.
-- **SMB:** enumeração de usuários bem-sucedida; *password spraying* identificou ao menos uma conta com senha fraca reutilizada.
-
-> Capturas de tela dos testes (quando aplicável) estão organizadas em [`/images`](./images).
-
----
-
-## 🛡️ Medidas de mitigação recomendadas
-
-| Vetor | Risco identificado | Recomendação |
-|---|---|---|
-| FTP | Credenciais padrão, serviço com versão vulnerável | Trocar credenciais padrão, atualizar o serviço, desabilitar FTP em favor de SFTP/FTPS |
-| Aplicações Web (DVWA) | Ausência de *rate limiting* e CAPTCHA | Implementar bloqueio progressivo (*account lockout*), CAPTCHA após N tentativas, MFA |
-| Geral (Web) | Tokens CSRF ausentes/fracos | Exigir e validar tokens CSRF únicos por sessão/requisição |
-| SMB | Enumeração de usuários exposta | Restringir *null sessions*, desabilitar enumeração anônima, segmentar a rede |
-| Todos os serviços | Reutilização de senhas fracas | Políticas de senha forte, MFA, monitoramento de tentativas de login (SIEM/IDS) |
-| Rede | Falta de monitoramento | Implementar IDS/IPS (ex.: Snort, Suricata) para detectar padrões de força bruta |
-
----
-
-## 📚 Aprendizados
-
-- Força bruta "tradicional" (muitas senhas, um usuário) e *password spraying* (poucas senhas, muitos usuários) atendem a objetivos diferentes e exigem detecções diferentes.
-- Pequenas mitigações (delay, CAPTCHA, CSRF) aumentam bastante o custo de um ataque automatizado, mesmo sem eliminá-lo por completo.
-- A enumeração prévia (Nmap, enum4linux) é tão importante quanto o ataque de força bruta em si — atacar "às cegas" é ineficiente.
-- Ambientes como Metasploitable2 e DVWA são ferramentas valiosas para treinar conceitos de segurança ofensiva e defensiva de forma segura e legal.
-
----
-
-## 🔗 Referências
-
-- [Kali Linux – Site Oficial](https://www.kali.org/)
-- [DVWA – Damn Vulnerable Web Application](http://www.dvwa.co.uk/)
-- [Medusa – Documentação oficial](http://www.foofus.net/jmk/medusa/medusa.html)
-- [Nmap – Manual Oficial](https://nmap.org/book/)
-- [Metasploitable2 – Rapid7](https://docs.rapid7.com/metasploit/metasploitable-2/)
-
----
-
-**Autor:** _[seu nome aqui]_
-**Projeto desenvolvido como parte do bootcamp/trilha de segurança da [DIO - Digital Innovation One](https://www.dio.me/)_
